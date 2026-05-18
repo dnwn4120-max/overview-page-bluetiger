@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>블루타이거 서비스 개요</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --navy-light: #243660;
+    --navy-lighter: #2E4275;
+    --teal: #3EC9A7;
+    --teal-dim: rgba(62,201,167,0.15);
+    --amber: #F2A54A;
+    --amber-dim: rgba(242,165,74,0.15);
+    --text-body: #C8CDD8;
+    --text-strong: #FFFFFF;
+    --text-muted: #8891A5;
+    --border: rgba(255,255,255,0.08);
+    --border-accent: rgba(62,201,167,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+    background: var(--navy);
+    color: var(--text-body);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    margin-bottom: 64px;
+  }
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-strong);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .page-header .subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .page-header .accent-line {
+    width: 48px; height: 3px;
+    background: var(--teal);
+    border-radius: 2px;
+    margin-top: 20px;
+  }
+
+  /* ── Section titles ── */
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-strong);
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px; height: 20px;
+    background: var(--teal);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 56px 0;
+  }
+
+  /* ── Card base ── */
+  .card {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 8px;
+  }
+
+  /* ── Badges ── */
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .badge {
+    font-size: 12px; font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--teal-dim);
+    color: var(--teal);
+  }
+
+  /* ── Flow ── */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 16px;
+  }
+  .flow-step {
+    flex: 1;
+    text-align: center;
+    padding: 20px 12px;
+    background: var(--navy-lighter);
+    position: relative;
+  }
+  .flow-step:first-child { border-radius: 12px 0 0 12px; }
+  .flow-step:last-child { border-radius: 0 12px 12px 0; }
+  .flow-step + .flow-step { border-left: 1px solid var(--border); }
+  .flow-num {
+    font-size: 11px; font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .flow-name {
+    font-size: 14px; font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .flow-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .flow-arrow {
+    display: flex; align-items: center;
+    color: var(--teal); font-size: 18px;
+    padding: 0 2px;
+  }
+  .note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    padding-left: 2px;
+  }
+
+  /* ── 3-col grid ── */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .grid-3 .item {
+    background: var(--navy-lighter);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .grid-3 .item-title {
+    font-size: 14px; font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 6px;
+  }
+  .grid-3 .item-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── 2x2 stakeholder grid ── */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .stake-card {
+    background: var(--navy-lighter);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .stake-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+    flex-shrink: 0;
+    color: var(--text-strong);
+  }
+  .stake-icon.teal { background: var(--teal-dim); color: var(--teal); }
+  .stake-icon.amber { background: var(--amber-dim); color: var(--amber); }
+  .stake-name {
+    font-size: 14px; font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 2px;
+  }
+  .stake-detail {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── Ongoing tasks - horizontal layout ── */
+  .ongoing-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .ongoing-item {
+    flex: 1;
+    min-width: 140px;
+    background: var(--navy-lighter);
+    border-radius: 10px;
+    padding: 16px 14px;
+    border-top: 3px solid var(--teal);
+  }
+  .ongoing-item.accent-amber { border-top-color: var(--amber); }
+  .ongoing-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .ongoing-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── Timeline ── */
+  .tl-wrapper { margin-top: 20px; }
+
+  .tl-bar-row {
+    display: flex;
+    gap: 3px;
+    height: 40px;
+    align-items: center;
+  }
+  .tl-segment {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tl-seg-prep {
+    flex: 3;
+    background: var(--teal);
+    color: var(--navy);
+    border-radius: 8px 0 0 8px;
+  }
+  .tl-seg-class {
+    flex: 4;
+    background: var(--navy-lighter);
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 11px;
+  }
+  .tl-seg-close {
+    flex: 2;
+    background: var(--amber);
+    color: var(--navy);
+  }
+  .tl-seg-settle {
+    flex: 1.5;
+    background: var(--text-muted);
+    color: var(--navy);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .tl-markers {
+    display: flex;
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .tl-markers span { text-align: center; }
+
+  /* Timeline detail cards — aligned under bar segments */
+  .tl-details {
+    display: flex;
+    gap: 3px;
+    margin-top: 14px;
+  }
+  .tl-detail-card {
+    padding: 14px 12px;
+    background: var(--navy-lighter);
+    border-radius: 10px;
+    border-top: 3px solid transparent;
+  }
+  .tl-detail-card.c-prep   { flex: 3; border-top-color: var(--teal); }
+  .tl-detail-card.c-class  { flex: 4; border-top-color: var(--navy-lighter); }
+  .tl-detail-card.c-close  { flex: 2; border-top-color: var(--amber); }
+  .tl-detail-card.c-settle { flex: 1.5; border-top-color: var(--text-muted); }
+  .tl-detail-title {
+    font-size: 12px; font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .tl-detail-title.teal { color: var(--teal); }
+  .tl-detail-title.amber { color: var(--amber); }
+  .tl-detail-title.muted { color: var(--text-muted); }
+  .tl-detail-title.white { color: var(--text-strong); }
+  .tl-detail-list {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .tl-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 36px 20px 60px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2x2 { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-step { border-radius: 0 !important; }
+    .flow-step:first-child { border-radius: 12px 12px 0 0 !important; }
+    .flow-step:last-child { border-radius: 0 0 12px 12px !important; }
+    .flow-step + .flow-step { border-left: none; border-top: 1px solid var(--border); }
+    .flow-arrow { display: none; }
+    .ongoing-row { flex-direction: column; }
+    .tl-details { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="page-header">
+    <h1>블루타이거 서비스 개요</h1>
+    <p class="subtitle">서비스 플로우 + 운영 구조</p>
+    <div class="accent-line"></div>
+  </header>
+
+  <!-- ═══ Section 1 ═══ -->
+  <section>
+    <div class="section-title">유저 관점에서 서비스 플로우 및 기능</div>
+
+    <!-- 서비스 정의 -->
+    <div class="card">
+      <div class="card-label">Service</div>
+      <h3>강의 시청, 과제 제출, 실시간 멘토링을 결합한 소규모 그룹 기반의 유료 온라인 교육 서비스</h3>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">대규모/무료 VOD 플랫폼(클래스101, 패스트캠퍼스 등)과 차별화되는 구조</p>
+      <div class="badge-row">
+        <span class="badge">소규모 그룹 · 유료</span>
+        <span class="badge">정해진 기간 · 함께 수강</span>
+        <span class="badge" style="background:var(--amber-dim); color:var(--amber);">디자인 분야 담당</span>
+      </div>
+    </div>
+
+    <!-- 수강생 학습 흐름 -->
+    <div class="card">
+      <div class="card-label">Learning flow</div>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">01</div>
+          <div class="flow-name">강의 시청</div>
+          <div class="flow-desc">VOD 영상 콘텐츠</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-num">02</div>
+          <div class="flow-name">과제 제출</div>
+          <div class="flow-desc">주 단위 작업물</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-num">03</div>
+          <div class="flow-name">실시간 멘토링</div>
+          <div class="flow-desc">과제에 대한 피드백</div>
+        </div>
+      </div>
+      <p class="note">초-중급: 매주 작업물 완성 / 고급: 포트폴리오 제작 과정</p>
+    </div>
+
+    <!-- 운영 방식 -->
+    <div class="card">
+      <div class="card-label">How it works</div>
+      <div class="grid-3">
+        <div class="item">
+          <div class="item-title">정해진 일정</div>
+          <div class="item-desc">동시 개강 20개 클래스<br>8주 과정 · 연 6회 운영</div>
+        </div>
+        <div class="item">
+          <div class="item-title">쌍방향 학습</div>
+          <div class="item-desc">멘토 피드백<br>수강생 커뮤니티 운영</div>
+        </div>
+        <div class="item">
+          <div class="item-title">학습 관리</div>
+          <div class="item-desc">과제 제출 의무<br>진도 · 출석 확인</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ═══ Section 2 ═══ -->
+  <section>
+    <div class="section-title">운영자 관점에서 운영 구조 & 이해관계자</div>
+
+    <!-- 이해관계자 맵 -->
+    <div class="card">
+      <div class="card-label">Stakeholders</div>
+      <div class="grid-2x2">
+        <div class="stake-card">
+          <div class="stake-icon teal">수</div>
+          <div>
+            <div class="stake-name">수강생</div>
+            <div class="stake-detail">연 평균 1,500명 · 회당 약 250명</div>
+          </div>
+        </div>
+        <div class="stake-card">
+          <div class="stake-icon teal">멘</div>
+          <div>
+            <div class="stake-name">멘토 강사</div>
+            <div class="stake-detail">연 평균 480명 · 신규 약 15명/회</div>
+          </div>
+        </div>
+        <div class="stake-card">
+          <div class="stake-icon amber">파</div>
+          <div>
+            <div class="stake-name">파트타이머</div>
+            <div class="stake-detail">연 120명 · 약 20명/회</div>
+          </div>
+        </div>
+        <div class="stake-card">
+          <div class="stake-icon amber">팀</div>
+          <div>
+            <div class="stake-name">내부 팀</div>
+            <div class="stake-detail">운영팀 · 교육기획팀 · 마케팅팀 · 사업팀</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 상시 업무 -->
+    <div class="card">
+      <div class="card-label">Ongoing tasks</div>
+      <div class="ongoing-row">
+        <div class="ongoing-item">
+          <div class="ongoing-title">CS 대응</div>
+          <div class="ongoing-desc">운영 매뉴얼 · FAQ<br>수강생 문의 대응</div>
+        </div>
+        <div class="ongoing-item">
+          <div class="ongoing-title">고객 의견 수집</div>
+          <div class="ongoing-desc">VoC 수집 · 공유<br>개선 과제화</div>
+        </div>
+        <div class="ongoing-item accent-amber">
+          <div class="ongoing-title">참여율 모니터링</div>
+          <div class="ongoing-desc">대시보드 기획/구축<br>전사 공유</div>
+        </div>
+        <div class="ongoing-item accent-amber">
+          <div class="ongoing-title">외부 인력 관리</div>
+          <div class="ongoing-desc">멘토 · 파트타이머<br>강사 풀 확보</div>
+        </div>
+        <div class="ongoing-item">
+          <div class="ongoing-title">수료 성과 관리</div>
+          <div class="ongoing-desc">성과물 수집 · 우수 수료생 페이지<br>취업 현황 설문</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 루틴 업무 타임라인 -->
+    <div class="card">
+      <div class="card-label">Routine timeline · 8주 과정 기준</div>
+
+      <div class="tl-wrapper">
+        <!-- 타임라인 바 -->
+        <div class="tl-bar-row">
+          <div class="tl-segment tl-seg-prep">개강 준비</div>
+          <div class="tl-segment tl-seg-class">8주 수업 운영</div>
+          <div class="tl-segment tl-seg-close">종강 준비</div>
+          <div class="tl-segment tl-seg-settle">정산</div>
+        </div>
+
+        <!-- 시간 마커 -->
+        <div class="tl-markers">
+          <span style="flex:3">D-90 ~ D+14</span>
+          <span style="flex:4">개강 ~ 종강</span>
+          <span style="flex:2">D-14 ~ D-day</span>
+          <span style="flex:1.5">~D+7</span>
+        </div>
+
+        <!-- 상세 카드 — 바 세그먼트와 동일 비율로 정렬 -->
+        <div class="tl-details">
+          <div class="tl-detail-card c-prep">
+            <div class="tl-detail-title teal">개강 준비</div>
+            <div class="tl-detail-list">
+              멘토 강사 계약 및 온보딩<br>
+              파트타이머 섭외 및 온보딩<br>
+              학습 프로그램 · 어드민 세팅<br>
+              수강생 온보딩
+            </div>
+          </div>
+          <div class="tl-detail-card c-class">
+            <div class="tl-detail-title muted">수업 운영</div>
+            <div class="tl-detail-list">
+              주 단위 진도 관리<br>
+              참여율 모니터링<br>
+              CS 대응 · 이슈 처리
+            </div>
+          </div>
+          <div class="tl-detail-card c-close">
+            <div class="tl-detail-title amber">종강 준비</div>
+            <div class="tl-detail-list">
+              우수 수료생 선발<br>
+              과제 수집 · 아카이빙<br>
+              종강 세션 세팅
+            </div>
+          </div>
+          <div class="tl-detail-card c-settle">
+            <div class="tl-detail-title white">정산</div>
+            <div class="tl-detail-list">
+              강사 · 파트타이머 급여<br>
+              수료생 리워드<br>
+              총 운영비 정산
+            </div>
+          </div>
+        </div>
+
+        <p class="tl-note">20개 클래스가 같은 일자에 동시 개강 · 위 사이클이 연 6회 반복</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
